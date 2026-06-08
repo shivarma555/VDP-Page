@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVS - Responsible Disclosure Program</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">TVS</span>
+                <span class="logo-divider">|</span>
+                <span class="logo-subtitle">Security</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#policy">Policy</a></li>
+                <li><a href="#report">Report a Vulnerability</a></li>
+                <li><a href="#hall-of-fame">Hall of Fame</a></li>
+                <li><a href="#faq">FAQs</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Responsible Disclosure<br><span class="highlight">Policy</span></h1>
+            <p class="hero-subtitle">Help us keep TVS products and services secure for millions of customers worldwide.</p>
+            <a href="#report" class="btn-primary">Report a Vulnerability</a>
+        </div>
+    </header>
+
+    <!-- Bug Bounty Info Section -->
+    <section id="policy" class="section">
+        <div class="container">
+            <h2 class="section-title">Bug Bounty Program Information</h2>
+            <div class="content-card">
+                <p>The TVS Bug Bounty Program ("Program") is designed to encourage security researchers to find security vulnerabilities in TVS's software and digital platforms, and to recognize those who help us create safe and secure products for our customers and partners. The Program is operated and facilitated by TVS Motor Company Limited and its affiliates (together "TVS").</p>
+                <p>If you believe you have found a security vulnerability in TVS software or digital platforms, we encourage you to let us know as soon as possible. We will investigate the submission and if found valid, take necessary corrective measures.</p>
+                <p>We may request additional information regarding the vulnerability(ies), for which you will cooperate in providing. We request you to review our bug bounty policy as mentioned below along with the reporting guidelines, before you report a security issue.</p>
+                <p>By submitting any information to us, you agree to be bound by these terms and conditions ("T&Cs").</p>
+                <p>To show our appreciation for security researchers, we offer a monetary reward/goodies for all valid security issues based on the severity, impact, and complexity. The individual will also be given an honourable mention in our Hall of Fame.</p>
+                <div class="info-note">
+                    <strong>Note:</strong> The information on this page is intended for security researchers interested in reporting security vulnerabilities to the TVS security team. If you are a TVS customer and have concerns regarding non-information security related issues or seeking information about your TVS account/complaints, please reach out to <a href="#">customer support</a>.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report a Vulnerability Section -->
+    <section id="report" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Report a Bug</h2>
+            <div class="content-card">
+                <!-- Step 1: Bug Category -->
+                <div class="form-step" id="step-1">
+                    <h3 class="step-title">1. Bug Category</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vuln-type">TYPE</label>
+                            <select id="vuln-type">
+                                <option value="">Choose the type of Vulnerability</option>
+                                <option value="xss">Cross-Site Scripting (XSS)</option>
+                                <option value="sqli">SQL Injection</option>
+                                <option value="rce">Remote Code Execution (RCE)</option>
+                                <option value="xxe">XML External Entity (XXE)</option>
+                                <option value="ssti">Server Side Template Injection (SSTI)</option>
+                                <option value="ssrf">Server Side Request Forgery (SSRF)</option>
+                                <option value="csrf">Cross-Site Request Forgery (CSRF)</option>
+                                <option value="auth">Broken Authentication / Authorization</option>
+                                <option value="session">Broken Session Flaws</option>
+                                <option value="privilege">Privilege Escalation</option>
+                                <option value="business-logic">Business Logic Flaws</option>
+                                <option value="payment">Payment Related Issues</option>
+                                <option value="api-misuse">Misuse/Unauthorized use of APIs</option>
+                                <option value="open-redirect">Open Redirects</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="platform">PLATFORM</label>
+                            <select id="platform">
+                                <option value="">Source</option>
+                                <option value="web">Web Application</option>
+                                <option value="android">Android App</option>
+                                <option value="ios">iOS App</option>
+                                <option value="api">API</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>NEEDS AUTHENTICATION?</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="auth" value="yes" checked>
+                                <span>Yes</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="auth" value="no">
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-next" onclick="showStep(2)">Next</button>
+                </div>
+
+                <!-- Step 2: Bug Details -->
+                <div class="form-step hidden" id="step-2">
+                    <h3 class="step-title">2. Bug Details</h3>
+                    <div class="form-group">
+                        <label for="bug-title">TITLE</label>
+                        <input type="text" id="bug-title" placeholder="Brief title of the vulnerability">
+                    </div>
+                    <div class="form-group">
+                        <label for="bug-url">URL / ENDPOINT</label>
+                        <input type="text" id="bug-url" placeholder="Affected URL or API endpoint">
+                    </div>
+                    <div class="form-group">
+                        <label for="bug-description">DESCRIPTION</label>
+                        <textarea id="bug-description" rows="5" placeholder="Detailed description of the vulnerability including steps to reproduce"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bug-impact">IMPACT</label>
+                        <textarea id="bug-impact" rows="3" placeholder="What is the potential impact of this vulnerability?"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button class="btn-back" onclick="showStep(1)">Back</button>
+                        <button class="btn-next" onclick="showStep(3)">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Researcher Info -->
+                <div class="form-step hidden" id="step-3">
+                    <h3 class="step-title">3. Your Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="researcher-name">NAME</label>
+                            <input type="text" id="researcher-name" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="researcher-email">EMAIL</label>
+                            <input type="email" id="researcher-email" placeholder="Your email address">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="researcher-phone">PHONE (OPTIONAL)</label>
+                        <input type="tel" id="researcher-phone" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="attachment">ATTACHMENTS (POC)</label>
+                        <input type="file" id="attachment" multiple>
+                        <span class="file-hint">Upload screenshots, videos, or scripts (Max 10MB each)</span>
+                    </div>
+                    <div class="form-row">
+                        <button class="btn-back" onclick="showStep(2)">Back</button>
+                        <button class="btn-submit" onclick="submitReport()">Submit Report</button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="form-step hidden" id="step-success">
+                    <div class="success-message">
+                        <span class="success-icon">✅</span>
+                        <h3>Report Submitted Successfully!</h3>
+                        <p>Thank you for your submission. Our security team will review your report and get back to you within 3-5 business days.</p>
+                        <button class="btn-next" onclick="resetForm()">Submit Another Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Rewards</h2>
+            <div class="content-card">
+                <p>We offer monetary rewards for security issues which meet the following criteria:</p>
+                <ul class="rewards-list">
+                    <li>The minimum monetary reward for eligible bugs is <strong>₹1,000 INR</strong>. All reward amounts, once communicated by TVS, are non-negotiable.</li>
+                    <li>We may reward only with goodies depending on the severity of the vulnerability.</li>
+                    <li>Apart from monetary benefits, vulnerability reporters who work with us to resolve security bugs will be honored on the <a href="#hall-of-fame">Hall of Fame</a> page.</li>
+                    <li>Rewards are decided based on the severity, impact, complexity, and the quality of the vulnerability reported, at the discretion of the TVS Bug Bounty panel.</li>
+                </ul>
+                <p class="note">* All the monetary rewards mentioned on this page are in Indian Rupees (INR).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Responsible Disclosure &amp; Reporting Guidelines</h2>
+            <div class="content-card">
+                <ul class="guidelines-list">
+                    <li>You are bound by utmost confidentiality with TVS. You will not publicly or otherwise disclose any information regarding a bug or security incident without TVS's prior approval.</li>
+                    <li>Please understand that due to the high number of submissions, it might take some time to triage or fix the vulnerability reported. Give us a reasonable amount of time to respond.</li>
+                    <li>Originality, quality, and content of the report will be considered while triaging. Please ensure the report clearly explains the impact and exploitability with a detailed proof of concept.</li>
+                    <li>Any proof of concept materials should not be uploaded on any third-party website and should be directly attached as a reply to the acknowledgement email you receive from us.</li>
+                    <li>You are obliged to share any extra information if asked for; refusal to do so will result in invalidation of the submission.</li>
+                    <li>You will not access any data/internal resources of TVS or customer data without prior approval from the TVS security team.</li>
+                    <li>You must be respectful to our existing applications, and in no case should you run test-cases which might disrupt our services.</li>
+                    <li>Do not use scanners or automated tools to find vulnerabilities. Doing so will invalidate your submission and you will be banned from the Program.</li>
+                    <li>Do not attempt social engineering, phishing, or similar attacks. Such findings will not be considered valid and may result in suspension of your account and legal action.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Responsibility Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Responsibility</h2>
+            <div class="responsibility-grid">
+                <div class="resp-card">
+                    <div class="resp-icon">⚡</div>
+                    <h3>Fast Response</h3>
+                    <p>We will try to get back to you as soon as possible.</p>
+                </div>
+                <div class="resp-card">
+                    <div class="resp-icon">🔄</div>
+                    <h3>Regular Updates</h3>
+                    <p>We will keep you updated as we work to fix the submitted bug.</p>
+                </div>
+                <div class="resp-card">
+                    <div class="resp-icon">🏆</div>
+                    <h3>Recognition</h3>
+                    <p>The Hall of Fame will be updated once the vulnerability has been fixed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Targets Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Targets in Scope</h2>
+            <div class="content-card">
+                <h3>Web Domains</h3>
+                <div class="targets-grid">
+                    <div class="target-item">*.tvsmotor.com</div>
+                    <div class="target-item">*.tvs.com</div>
+                    <div class="target-item">*.tvselectric.com</div>
+                    <div class="target-item">*.tvscredit.com</div>
+                    <div class="target-item">*.tvsconnect.com</div>
+                </div>
+                <h3>Mobile Applications</h3>
+                <div class="targets-grid">
+                    <div class="target-item">TVS Connect App (Android | iOS)</div>
+                    <div class="target-item">TVS iQube App (Android | iOS)</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 3rem;">Out of Scope Targets</h2>
+            <div class="content-card">
+                <ul>
+                    <li>All sandbox and staging environments are out of scope.</li>
+                    <li>All external services/software not managed or controlled by TVS are considered out of scope / ineligible for recognition.</li>
+                    <li>Newly acquired company websites/mobile apps are subject to a 12-month blackout period.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Eligibility</h2>
+            <div class="content-card">
+                <p>Prerequisites to qualify for reward or recognition:</p>
+                <ul>
+                    <li>Be the first researcher to responsibly disclose the bug. Duplicate submissions are not eligible for any reward or recognition.</li>
+                    <li>Must adhere to our Responsible Disclosure & Reporting Guidelines (as mentioned above).</li>
+                    <li>This program is applicable only for individuals, not for organizations.</li>
+                    <li>Verify the fix for the reported vulnerability to confirm that the issue is completely resolved.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- In Scope Vulnerabilities -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">In Scope Vulnerability Examples</h2>
+            <div class="content-card">
+                <p>Report a bug that could compromise the integrity of user data, circumvent privacy protections, or enable access to a restricted/sensitive system within our infrastructure.</p>
+                <div class="vuln-grid">
+                    <div class="vuln-item critical">Cross-Site Scripting (XSS)</div>
+                    <div class="vuln-item critical">SQL Injection</div>
+                    <div class="vuln-item critical">Remote Code Execution (RCE)</div>
+                    <div class="vuln-item high">XML External Entity (XXE) Injection</div>
+                    <div class="vuln-item high">Server Side Template Injection (SSTI)</div>
+                    <div class="vuln-item high">Server Side Request Forgery (SSRF)</div>
+                    <div class="vuln-item high">Privilege Escalation</div>
+                    <div class="vuln-item medium">Cross-Site Request Forgery (on sensitive actions)</div>
+                    <div class="vuln-item medium">Broken Authentication / Authorization</div>
+                    <div class="vuln-item medium">Broken Session Flaws</div>
+                    <div class="vuln-item medium">Business Logic Flaws</div>
+                    <div class="vuln-item medium">Payment Related Issues</div>
+                    <div class="vuln-item low">Misuse/Unauthorized use of APIs</div>
+                    <div class="vuln-item low">Open Redirects (which allow stealing secrets/tokens)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Out of Scope Vulnerabilities -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Out of Scope Vulnerabilities</h2>
+            <div class="content-card">
+                <p>Some reported issues which carry low impact may not qualify. Although we review them on a case-by-case basis, here are common low-risk issues which typically do not earn recognition:</p>
+                <div class="out-scope-list">
+                    <div class="out-scope-col">
+                        <ul>
+                            <li>Clickjacking</li>
+                            <li>Bugs requiring exceedingly unlikely user interaction</li>
+                            <li>Spamming (SMS/Email Bombing)</li>
+                            <li>Spoofing or phishing attacks</li>
+                            <li>Denial-of-service attacks</li>
+                            <li>Login-Logout CSRF</li>
+                            <li>Self XSS</li>
+                            <li>Server/software version information disclosure</li>
+                            <li>Stack traces without sensitive data</li>
+                            <li>Third party API key disclosures without impact</li>
+                        </ul>
+                    </div>
+                    <div class="out-scope-col">
+                        <ul>
+                            <li>OPTIONS / TRACE HTTP methods enabled</li>
+                            <li>Missing HTTP Security Headers (HSTS, etc.)</li>
+                            <li>Missing Cookie Flags (HttpOnly, secure, etc.)</li>
+                            <li>Host Header Injection</li>
+                            <li>Broken Links (404 pages)</li>
+                            <li>Known public files disclosure (robots.txt, etc.)</li>
+                            <li>Browser autocomplete enabled</li>
+                            <li>HTML/Text Injection</li>
+                            <li>Certificates/TLS/SSL related issues</li>
+                            <li>Rate limit bypass / Brute force on forms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hall of Fame -->
+    <section id="hall-of-fame" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Hall of Fame</h2>
+            <div class="content-card hall-of-fame-card">
+                <p class="hof-intro">We honour the security researchers who have helped make TVS products safer.</p>
+                <div class="hof-grid">
+                    <div class="hof-item">
+                        <div class="hof-rank">🥇</div>
+                        <div class="hof-name">Your Name Here</div>
+                        <div class="hof-desc">Be the first to report a valid vulnerability!</div>
+                    </div>
+                </div>
+                <p class="hof-note">This list will be updated as valid vulnerabilities are reported and fixed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I report a vulnerability?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Send a detailed report to <a href="mailto:security@tvsmotor.com">security@tvsmotor.com</a> with a clear description of the vulnerability, steps to reproduce, potential impact, and any supporting evidence.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does it take to get a response?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We aim to acknowledge receipt of your report within 3-5 business days. Due to the volume of submissions, full triage may take longer. We appreciate your patience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is the minimum reward?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The minimum monetary reward for eligible bugs is ₹1,000 INR. Rewards are decided based on severity, impact, and complexity at the discretion of the TVS Bug Bounty panel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I disclose the vulnerability publicly?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. You must not publicly disclose any information regarding a bug or security incident without TVS's prior written approval. Unauthorized disclosure will disqualify you from the program.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can organizations participate?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. This program is applicable only for individual researchers, not for organizations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Terms and Conditions</h2>
+            <div class="content-card">
+                <p>By participating, you agree to comply with TVS's Terms and Conditions:</p>
+                <ul class="terms-list">
+                    <li>You shall abide by all applicable laws. TVS will not be responsible for any non-adherence to applicable laws on your part.</li>
+                    <li>You shall not engage in any confidentiality or privacy breaches, destruction or amendment of data, or interruption of our services. TVS reserves the right to ban you and/or take legal action.</li>
+                    <li>Eligibility for reward or recognition is at the discretion of TVS.</li>
+                    <li>Exploiting or misusing the vulnerability will automatically disqualify the report.</li>
+                    <li>Threatening of any kind will automatically disqualify you from the program.</li>
+                    <li>All communications with TVS related to this program must remain fully confidential.</li>
+                    <li>Researchers must destroy all artifacts (POC code, videos, screenshots) after the bug report is closed.</li>
+                    <li>TVS reserves the right to discontinue the program at any time without notice.</li>
+                    <li>You may only investigate vulnerabilities against your own account. Testing should not violate any law or compromise data that does not belong to you.</li>
+                    <li>Any solutions, recommendations, or intellectual property provided to TVS under this Program shall transfer to TVS without limitations.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text">TVS</span>
+                    <span class="logo-divider">|</span>
+                    <span class="logo-subtitle">Security</span>
+                </div>
+                <p class="footer-text">&copy; 2026 TVS Motor Company Limited. All rights reserved.</p>
+                <p class="footer-update">Last updated on: 8th June 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
